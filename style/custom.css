@@ -172,4 +172,9 @@ fix: annoying problem of almost invisible text in stderr */
   border: var(--jp-border-width) solid var(--jp-brand-color1);
 }
 
+.lm-Menu-item[data-type='separator'] > div::after {
+  border-top: var(--jp-border-width) solid var(--jp-border-color2);
+  mix-blend-mode: normal;
+}
+
 /* EOF */
