@@ -81,3 +81,6 @@ This journal tracks substantive work on documents, diagrams, and documentation c
 
 26. **Task [Short] - Ignore the PayPal donate link in the link check** (v1.0.109): appended `https://www.paypal.com/.*` to `ignore_links` in `.github/workflows/build.yml`<br>
     **Result**: The donate link answers 403 to the GitHub runner; Check Links has failed since 19ab4b1. Same pattern as Steel Light and Mechanicum Dark.
+
+27. **Task - Menu group dividers drawn with the reference rule** (v1.0.110): menu group dividers rendered as a near-black line, caused by the core separator rule's `mix-blend-mode: multiply`<br>
+    **Result**: **Cause**: JupyterLab core draws `.lm-Menu-item[data-type='separator'] > div::after` with `border-top: var(--jp-border-width) solid var(--jp-layout-color2)` and `mix-blend-mode: multiply`; the #404b54 rule multiplied into the #252b32 menu background and rendered rgb(10, 13, 17). **Fix**: appended a rule to `style/custom.css` setting the border to `var(--jp-border-width) solid var(--jp-border-color2)` with `mix-blend-mode: normal`, so dividers render the reference divider's colour, the 1px rgb(64, 75, 84) that the file browser header uses. **Verified**: screenshot of the Settings menu, 9 of 9 separator rows sampled rgb(64, 75, 84) on rgb(37, 43, 50), no near-black row; `ACC-MENU-1-DIVIDER` closed through pm-tools. Commit 26b7936.
